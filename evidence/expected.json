@@ -1,0 +1,36 @@
+{
+  "schema": "optoformal.expected.v1",
+  "project": "P05",
+  "tolerances": {
+    "frozen_analytical_abs_err_max": 1e-12,
+    "snell_focus_compression_min": 1000.0,
+    "snell_bundle_gci_fine_rel_max": 0.005,
+    "martin_thin_limit_abs_err_D_max": 0.02,
+    "high_wrap_thick_breakdown_D_min": 0.25,
+    "prentice_thin_limit_abs_err_PD_max": 0.05,
+    "weingarten_gci_fine_rel_max": 0.005,
+    "minkwitz_apex_ratio_rel_err_max": 0.005
+  },
+  "frozen_parameters": {
+    "n_cr39": 1.50,
+    "n_high_index": 1.67,
+    "martin_test_S_D": -4.00,
+    "martin_test_tilt_deg": 10.0,
+    "wrap_breakdown_S_D": -8.00,
+    "wrap_breakdown_angle_deg": 22.360679774997898,
+    "wrap_breakdown_base_D": 8.00,
+    "wrap_breakdown_tc_mm": 2.00,
+    "flat_1base_comparator_base_D": 1.00,
+    "flat_1base_comparator_tc_mm": 1.50,
+    "flat_1base_comparator_angle_deg": 20.0,
+    "prentice_F_od_D": -1.00,
+    "prentice_F_os_D": -4.00,
+    "prentice_y_read_m": 0.010,
+    "prentice_exact_imbalance_PD": 3.00,
+    "pal_add_D": 2.00,
+    "pal_corridor_L_m": 0.014,
+    "pal_base_D": 4.00,
+    "pal_quintic_peak_grad_D_m": 267.85714285714283,
+    "minkwitz_exact_ratio": 2.0
+  }
+}

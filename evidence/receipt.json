@@ -1,0 +1,179 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "check_id": "frozen_analytical_ok",
+      "limit": true,
+      "metric": "frozen_analytical_ok",
+      "passed": true,
+      "value": true
+    },
+    {
+      "check_id": "snell_active_refraction_ok",
+      "limit": true,
+      "metric": "snell_active_refraction_ok",
+      "passed": true,
+      "value": true
+    },
+    {
+      "check_id": "snell_bundle_monotone_ok",
+      "limit": true,
+      "metric": "snell_bundle_monotone_ok",
+      "passed": true,
+      "value": true
+    },
+    {
+      "check_id": "snell_bundle_gci_ok",
+      "limit": true,
+      "metric": "snell_bundle_gci_ok",
+      "passed": true,
+      "value": true
+    },
+    {
+      "check_id": "martin_thin_limit_ok",
+      "limit": true,
+      "metric": "martin_thin_limit_ok",
+      "passed": true,
+      "value": true
+    },
+    {
+      "check_id": "high_wrap_thick_breakdown_ok",
+      "limit": true,
+      "metric": "high_wrap_thick_breakdown_ok",
+      "passed": true,
+      "value": true
+    },
+    {
+      "check_id": "prentice_thin_limit_ok",
+      "limit": true,
+      "metric": "prentice_thin_limit_ok",
+      "passed": true,
+      "value": true
+    },
+    {
+      "check_id": "weingarten_monotone_ok",
+      "limit": true,
+      "metric": "weingarten_monotone_ok",
+      "passed": true,
+      "value": true
+    },
+    {
+      "check_id": "weingarten_gci_ok",
+      "limit": true,
+      "metric": "weingarten_gci_ok",
+      "passed": true,
+      "value": true
+    },
+    {
+      "check_id": "minkwitz_apex_ratio_ok",
+      "limit": true,
+      "metric": "minkwitz_apex_ratio_ok",
+      "passed": true,
+      "value": true
+    },
+    {
+      "check_id": "formalgen_static_accepted",
+      "limit": true,
+      "metric": "accepted",
+      "passed": true,
+      "value": true
+    },
+    {
+      "check_id": "lean_audit_and_wrapper",
+      "limit": true,
+      "metric": "passed",
+      "passed": true,
+      "value": true
+    }
+  ],
+  "command": [
+    "verify_p05.sh"
+  ],
+  "inputs": {
+    "expected.json": "cfeffd2d03598f8b4e293b88aee8c1e58c5e47f3eda687cfe7daa88653d7261e",
+    "formalgen_p05.py": "b49f7e76356aa44f6f392d0ab18531801b5a04a0446b84e2c09e826762a5d6cb"
+  },
+  "kind": "full_replay",
+  "metrics": {
+    "bridge_p05_theorems": "4",
+    "bundle_asym_ratio": "0.99997",
+    "bundle_gci_fine_pct": "0.0012",
+    "bundle_p_obs": "2.000",
+    "fg_static_axioms_audited": "60",
+    "fg_static_sha_short": "aed394e69d5e",
+    "fg_static_theorems": "34",
+    "flat1_C_martin_D": "-1.097",
+    "flat1_C_snell_D": "-1.154",
+    "flat1_Fs_D": "-8.312",
+    "flat1_Ft_D": "-9.466",
+    "flat1_max_err_D": "0.089",
+    "flat1_uncomp_Ft_shift_D": "1.466",
+    "m4_15_C_snell_D": "0.315",
+    "martin_thin_Cm_D": "-0.12561",
+    "martin_thin_Cs_D": "-0.12564",
+    "martin_thin_Fs_D": "-4.041",
+    "martin_thin_Ft_D": "-4.167",
+    "martin_thin_errC_D": "2.80e-05",
+    "martin_thin_max_err_D": "0.0007",
+    "p4_15_C_snell_D": "0.303",
+    "p4_22_max_err_D": "0.047",
+    "pal_astig_4mm_D": "2.137",
+    "pal_asym_ratio": "1.00040",
+    "pal_corridor_y4mm_nonlin_D": "0.0113",
+    "pal_gci_f1_D_m": "535.64",
+    "pal_gci_f2_D_m": "535.43",
+    "pal_gci_f3_D_m": "534.57",
+    "pal_gci_fext_D_m": "535.71",
+    "pal_gci_fine_pct": "0.0163",
+    "pal_max_astig_D": "4.30",
+    "pal_mink_exact_D_m": "535.71",
+    "pal_mink_ratio_err_pct": "0.0036",
+    "pal_mink_ratio_fine": "2.00007",
+    "pal_mvt_floor_D_m": "285.71",
+    "pal_mvt_floor_D_mm": "0.286",
+    "pal_p_obs": "2.012",
+    "pal_peak_grad_D_m": "267.86",
+    "prentice_exact_PD": "3.00",
+    "prentice_thick_delta_PD": "0.049",
+    "prentice_thick_snell_PD": "3.049",
+    "prentice_thin_err_PD": "0.0095",
+    "prentice_thin_snell_PD": "3.0095",
+    "project": "P05",
+    "snell_focus_comp": "1.40e+07",
+    "total_custom_theorems": "11",
+    "vendor_commit_short": "84c9d2a5",
+    "wave2_spec_theorems": "7",
+    "wrap8_C_martin_D": "-1.412",
+    "wrap8_C_snell_D": "-1.645",
+    "wrap8_F2_D": "-16.08",
+    "wrap8_Fs_D": "-8.447",
+    "wrap8_Ft_D": "-10.092",
+    "wrap8_ang_deg": "22.36",
+    "wrap8_comp_Fv_D": "-6.558",
+    "wrap8_err_C_D": "0.233",
+    "wrap8_err_Ft_D": "0.333",
+    "wrap8_err_SE_D": "0.217",
+    "wrap8_orth_ang_deg": "22.27",
+    "wrap8_orth_err_Ft_D": "0.330",
+    "wrap8_post_comp_Ft_D": "-8.264",
+    "wrap8_post_comp_res_D": "0.264",
+    "wrap8_uncomp_Ft_shift_D": "2.092"
+  },
+  "outputs": {
+    "fig1_p05_oblique_wrap_breakdown.png": "1939687308b9fdc1a6f491bda721c34cddff91f08d43365a58f04444c5e43bee",
+    "fig2_p05_minkwitz_weingarten.png": "1467dd7335fc3277074f218030450311365f27f0c4f68ed0922cd4a94ff8e522",
+    "formalgen_static_cert": "aed394e69d5ee4e947b6d19ed9fc447cefa0df27bc3dd4b22b5ecd56136a19cb",
+    "lean_audit.json": "5861337fc8275f0ea2f9c5e4c4eae9d8fbc8e360aa6d2966289395e261ae7d32",
+    "paper.pdf": "e2a8875a1983a404e69d72a0030e76fe4dfab5063621e0604f4c3b29e2324e07",
+    "results.json": "2e2458781c0b04bb641de3d114b7cfb7097ad7814b96a42d14d7c64aa802b633",
+    "sandbox_raw.json": "70cbd846239e5826d47af3abd66793a72cb6e012a3d4350b71034b5a693865ab"
+  },
+  "project": "P05",
+  "receipt_sha256": "008854c0cc75452c86f170d4758f854fad4b1142270f7befe69ade4bce7fd89a",
+  "run_id": "p05_full_verify",
+  "schema": "optoformal.receipt.v1",
+  "vendor": {
+    "vendor_clean": true,
+    "vendor_commit": "84c9d2a565a9c4be022d13d3ca33522b044030e4"
+  }
+}

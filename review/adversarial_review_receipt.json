@@ -1,0 +1,45 @@
+{
+  "project": "P05",
+  "reviewer_family": "OpenAI Codex (blind read-only codex-audit.sh --effort high, CODEX_NO_CONTEXT=1)",
+  "review_date": "2026-12-09",
+  "initial_verdict": "BLOCKED",
+  "verdict": "APPROVED",
+  "blocking_issues_found": 5,
+  "blocking_issues_closed_red_to_green": [
+    {
+      "id": "B1",
+      "witness_class": "W2",
+      "closure": "Qualified Lean's Minkwitz identity strictly as the algebraic quotient identity for the paraxial umbilical model and the MVT corollary as an existential corridor bound; labeled Figure 2A centerline as paraxially umbilical, Figure 2B dashed line as Minkwitz midpoint tangent, and dotted line as existential MVT floor reference."
+    },
+    {
+      "id": "B2",
+      "witness_class": "W1",
+      "closure": "Labeled 22.36 deg explicitly as a single-angle RSS approximation alongside exact orthogonal 20 deg wrap + 10 deg panto rotation (22.27 deg, 0.330 D fixed-Fv error), reported 0.333 D strictly as fixed-Fv forward disagreement, AND directly ray-traced a Martin-compensated lens (Fv = -6.558 D targeting -8.00 D tangential) confirming a 0.264 D post-compensation 3D Snell residual."
+    },
+    {
+      "id": "B3",
+      "witness_class": "W1",
+      "closure": "Labeled FormalGen/Lean Prentice outputs and thresholds strictly as dimensionless Prentice prism slopes (100x = prism diopters; atan(slope) = radians) across formalgen_p05.py, SpectacleOptics.lean, Projects/P05.lean, and paper.typ."
+    },
+    {
+      "id": "B4",
+      "witness_class": "W3",
+      "closure": "Extended Figure 2A contour levels dynamically up to 4.5 D covering the full 4.30 D recorded maximum with zero clipped white gaps; regenerated Figure 2, PDF, and receipt."
+    },
+    {
+      "id": "B5",
+      "witness_class": "W1",
+      "closure": "Added physical lower bounds (corridor_mm >= 1.0, y_read_mm >= 0.1), finiteness checks on all derived outputs, and allow_nan=False JSON serialization to demo/remake_auditor_demo.py; verified --corridor 1e-320 exits non-zero without emitting JSON."
+    }
+  ],
+  "advisories_addressed": [
+    "A1: Moved vendor commit and certificate SHA prefix #R() expressions outside Typst code spans so they interpolate cleanly in the compiled PDF.",
+    "A2: Made p05_sandbox_worker.py locate expected.json cleanly in both workspace and staged standalone evidence/ layout.",
+    "A3: Documented vertex-distance shift sign (dv = d_ordered - d_frame), narrowed Lean Martin comment strictly to the proved bound, and labeled the rational 20-deg approximation witness explicitly."
+  ],
+  "post_fix_replay": {
+    "command": "<workspace>/workspace/projects/p05/verify_p05.sh",
+    "exit_code": 0,
+    "receipt_sha256": "008854c0cc75452c86f170d4758f854fad4b1142270f7befe69ade4bce7fd89a"
+  }
+}

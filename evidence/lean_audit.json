@@ -1,0 +1,70 @@
+{
+  "passed": true,
+  "wave2_spec_count": 7,
+  "p05_bridge_count": 4,
+  "total_audited_count": 11,
+  "wave2_spec_axioms": {
+    "OptoFormalWave2.keating_matrix_invariants": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OptoFormalWave2.keating_transposition_invariant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OptoFormalWave2.martin_induced_cyl_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OptoFormalWave2.martin_high_wrap_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OptoFormalWave2.minkwitz_exact_lateral_gradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OptoFormalWave2.minkwitz_corridor_lower_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OptoFormalWave2.prentice_vertical_fusion_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "p05_bridge_axioms": {
+    "Projects.P05.bridge_p05_candidate_matches_wave2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Projects.P05.bridge_p05_martin_cyl_lower_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Projects.P05.bridge_p05_vertical_prism_fusion_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Projects.P05.bridge_p05_minkwitz_mvt_floor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "static_wrapper": {
+    "certificate_sha256": "aed394e69d5ee4e947b6d19ed9fc447cefa0df27bc3dd4b22b5ecd56136a19cb",
+    "wrapper_sha256": "90a14502d3eca028f86d6287e5d4ca655bd363a749a5d9c24f3779ad74510882",
+    "deterministic_transform_verified": true
+  }
+}

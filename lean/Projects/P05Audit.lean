@@ -1,0 +1,15 @@
+import OptoFormalWave2.SpectacleOptics
+import Projects.P05
+
+#print axioms OptoFormalWave2.keating_matrix_invariants
+#print axioms OptoFormalWave2.keating_transposition_invariant
+#print axioms OptoFormalWave2.martin_induced_cyl_bound
+#print axioms OptoFormalWave2.martin_high_wrap_witness
+#print axioms OptoFormalWave2.minkwitz_exact_lateral_gradient
+#print axioms OptoFormalWave2.minkwitz_corridor_lower_bound
+#print axioms OptoFormalWave2.prentice_vertical_fusion_iff
+
+#print axioms Projects.P05.bridge_p05_candidate_matches_wave2
+#print axioms Projects.P05.bridge_p05_martin_cyl_lower_bound
+#print axioms Projects.P05.bridge_p05_vertical_prism_fusion_iff
+#print axioms Projects.P05.bridge_p05_minkwitz_mvt_floor
