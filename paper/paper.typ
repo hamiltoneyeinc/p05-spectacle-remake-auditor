@@ -96,7 +96,7 @@
     "Lean 4",
   ),
   abstract: [
-    Eyeglasses can match their order on a bench focimeter (lensometer) and still blur or distort vision on the face. One reason is that three powers are easily conflated: the ordered prescription, the untilted focimeter target, and the power delivered by a tilted, wrapped frame. We formalize this separation in Lean 4. Machine-checked proofs cover the dioptric power matrix, a lower bound on tilt-induced cylinder under Martin's formulas, the equivalence of prism and anisometropia limits under Prentice's rule, and a mean-value floor on the corridor slope of progressive lenses. Two numerical solvers then test the approximations. A vector-Snell ray trace reproduces Martin's cylinder for a thin $-4.00$~D lens to #sci(R(data, "martin_thin_errC_D"))~D. For a thick $-8.00$~D wrap lens with an 8~D front surface at #R(data, "wrap8_ang_deg")°, the tangential power differs from Martin's formula by #R(data, "wrap8_err_Ft_D")~D. Compensation with that formula still misses the tangential target by #R(data, "wrap8_post_comp_res_D")~D. At the same tilt, a flatter $-8.00$~D lens differs by only about 0.124~D, so lens form matters as well as power and tilt. A curvature solver recovers Minkwitz's ratio of 2 to #R(data, "pal_mink_ratio_err_pct")% at the corridor midpoint of one model surface. The ray traces cover centered spherical lenses in primary gaze. This is not clinical validation, which requires focimeter measurements and prospective tracking of adaptation and remakes.
+    Eyeglasses can match their order on a bench focimeter (lensometer) and still blur or distort vision on the face. One reason is that three powers are easily conflated: the ordered prescription, the untilted focimeter target, and the power delivered by a tilted, wrapped frame. We formalize this separation in Lean 4. Machine-checked proofs cover the dioptric power matrix, a lower bound on tilt-induced cylinder under Martin's formulas, the equivalence of prism and anisometropia limits under Prentice's rule, and a mean-value floor on the corridor slope of progressive lenses. Two numerical solvers then test the approximations. A vector-Snell ray trace reproduces Martin's cylinder for a thin $-4.00$~D lens to #sci(R(data, "martin_thin_errC_D"))~D. For a thick $-8.00$~D wrap lens with an 8~D front surface at #R(data, "wrap8_ang_deg")°, the tangential power differs from Martin's formula by #R(data, "wrap8_err_Ft_D")~D. Compensation with that formula still misses the tangential target by #R(data, "wrap8_post_comp_res_D")~D and leaves $-1.339$~D of induced cylinder. At the same tilt, a flatter $-8.00$~D lens differs by only about 0.124~D, so lens form matters as well as power and tilt. A curvature solver recovers Minkwitz's ratio of 2 to #R(data, "pal_mink_ratio_err_pct")% at the corridor midpoint of one model surface. The ray traces cover centered spherical lenses in primary gaze. This is not clinical validation, which requires focimeter measurements and prospective tracking of adaptation and remakes.
   ],
 )
 
@@ -121,7 +121,7 @@ Here $S_v$ is the lensometer target and $S_p$ is Martin's as-worn sphere for ref
 
 $ C_"ind" = S_p t_2, quad Delta"SE" = (S_p + C_"ind" / 2) - S_0. $
 
-The Prentice output $P_v$ is a dimensionless slope. The imbalance in prism diopters ($Delta$) is $100 P_v$, and the angular deviation is $arctan(P_v)$.
+The Prentice output $P_v$ is a dimensionless slope. The imbalance in prism diopters ($Delta$) is $100 P_v$, and $arctan(P_v)$ is the angle of a single equivalent prism with slope $P_v$ (distinct from the eye-by-eye angular difference $arctan(F_"OD" y_"read") - arctan(F_"OS" y_"read")$).
 
 FormalGen @marom2026 compiles such chains into Lean 4 proofs and audits their axioms. Unmodified upstream FormalGen (commit `84c9d2a5`, Apache-2.0) accepts this model under Lean 4.12.0. The emitted artifact contains #R(data, "fg_static_theorems") theorems and audits the axioms of #R(data, "fg_static_axioms_audited") declarations, with no `sorry` and only the standard axioms `propext`, `Classical.choice`, and `Quot.sound`. These theorems cover definedness, domain preservation, nonempty domains, unit consistency, composition, and equality with a frozen reference formula. They do not bound any clinical error.
 
@@ -134,6 +134,7 @@ Two companion modules add #R(data, "total_custom_theorems") theorems. The librar
 #figure(
   table(
     columns: (2.65in, 1fr),
+    inset: (x: 4pt, y: 2.4pt),
     align: left + top,
     toprule,
     table.header([*Lean theorem*], [*Proved statement*]),
@@ -153,7 +154,7 @@ Two companion modules add #R(data, "total_custom_theorems") theorems. The librar
     [`prentice_vertical_fusion_iff` \ `bridge_p05_vertical_prism_fusion_iff`],
     [If $y_"read" > 0$, then $abs(F_"OD" - F_"OS") y_"read" <= P_"tol"$ if and only if $abs(F_"OD" - F_"OS") <= P_"tol"\/y_"read"$. Here $P_"tol"$ is a slope, not a value in prism diopters. The bridge states this for the emitted $abs(P_v)$.],
     [`bridge_p05_candidate_matches_wave2`],
-    [If $y_"read" >= 0$, the four emitted outputs ($C_"ind"$, $M_"mink"$, $abs(P_v)$, and $Delta"SE"$) equal the library formulas evaluated at $S_v$.],
+    [If $y_"read" >= 0$, the emitted $C_"ind"$, $M_"mink"$, and $abs(P_v)$ equal the library formulas at $S_v$, while emitted $Delta"SE"$ equals $(S_p + C_"ind"\/2) - S_0$ (subtracting the ordered sphere $S_0$ rather than $S_v$).],
     bottomrule,
   ),
   caption: [Machine-checked spectacle-optics theorems (Lean 4.12.0). Names that begin with `bridge` belong to `Projects.P05` and refer to FormalGen's emitted objects. All others belong to the library and have no bridge unless one is listed beside them. Every proof uses standard axioms only and contains no `sorry`.],
@@ -269,7 +270,7 @@ Compensation does not remove this error. Inverting Martin's tangential formula f
 
 The comparison at equal tilt shows how much lens form matters. At 20°, the error is about 0.247~D for the steep lens (still below 0.25~D) and #R(data, "flat1_max_err_D")~D for the flat lens. At #R(data, "wrap8_ang_deg")°, the values are #R(data, "wrap8_err_Ft_D") and 0.124~D. The steep lens thus has nearly three times the error at both tilts. The two lenses also differ by 0.5~mm in thickness, so the ratio describes the complete lens form and not the front curve alone.
 
-A steep front surface is not sufficient either. The $+4.00$~D lens also has an 8~D front surface, yet its error at #R(data, "wrap8_ang_deg")° is approximately #R(data, "p4_22_max_err_D")~D (under 0.05~D). The $-4.00$ and $-2.00$~D lenses reach about 0.097 and 0.062~D. Small formula errors do not mean small induced cylinder. At 15°, the $-4.00$ and $+4.00$~D lenses already acquire #R(data, "m4_15_C_snell_D") and #R(data, "p4_15_C_snell_D")~D.
+A steep front surface is not sufficient either. The $+4.00$~D lens also has an 8~D front surface, yet its error at #R(data, "wrap8_ang_deg")° is approximately #R(data, "p4_22_max_err_D")~D (under 0.05~D). The $-4.00$ and $-2.00$~D lenses reach about 0.097 and 0.062~D. Small formula errors do not mean small induced cylinder. At 15°, the $-4.00$ and $+4.00$~D lenses already acquire induced cylinder of $−$#R(data, "m4_15_C_snell_D")~D and $+$#R(data, "p4_15_C_snell_D")~D (stored as unsigned magnitudes in the receipts).
 
 == Corridor Astigmatism <sec:corridor>
 
@@ -316,7 +317,7 @@ Away from the midpoint, the surface slope is no longer zero, and the corridor is
 
 *Compensation.* The inversion of Martin's tangential formula is a numerical step and has no Lean proof.
 
-*Demonstration script.* The script `demo/remake_auditor_demo.py` evaluates the closed-form model for one order. It is not formally verified. It accepts tilts up to 45°, beyond the proved domain. Its recommendation to trace lenses of at least 5~D at tilts of at least 12° is a heuristic that this study did not validate.
+*Demonstration script.* The script `demo/remake_auditor_demo.py` evaluates the closed-form model for one order. It is not formally verified. It accepts tilts $0° <= theta < 45°$ (strictly below 45°), beyond the proved domain. Its recommendation to trace lenses of at least 5~D at tilts of at least 12° is a heuristic that this study did not validate.
 
 *Gate history.* All #receipt.checks.len() recorded checks pass: ten numerical gates, the FormalGen acceptance, and the Lean audit. The receipts store each check as pass or fail without the measured value. The gates were not preregistered. A header comment in the simulation worker still names the flat lens at 20° as the disagreement case, although that lens gives only #R(data, "flat1_max_err_D")~D, so the test case appears to have changed during development. An internal adversarial review first blocked the study on five issues. They concerned the scope of the Minkwitz claim, the combined angle and the missing compensated trace, the units of the prism slope, a clipped color scale, and input checks in the demonstration script. The review approved the corrected study after a full replay.
 
@@ -324,7 +325,7 @@ Away from the midpoint, the surface slope is no longer zero, and the corridor is
 
 Ordered, bench, and as-worn powers answer different questions, and a lens that passes one can fail another. The proofs make the thin-lens chain between them exact and auditable. The ray trace shows where that chain stops being accurate. Martin's formulas remain useful for flatter lenses at moderate tilt, but for a steep $-8.00$~D wrap lens their error exceeds 0.25~D just above 20°.
 
-Two practical points follow for the lenses studied here. First, a laboratory cannot judge the thin-lens error from power and tilt alone. The base curve and the thickness are also needed, and a ray trace of the actual lens form is the safer check for high minus powers on wrapped frames. Second, adjusting the sphere alone leaves the induced cylinder in place. A compensated order must also specify a cylinder and axis, and the focimeter target must be recorded separately from the refraction.
+Two practical points follow for the lenses studied here. First, a laboratory cannot judge the thin-lens error from power and tilt alone. The base curve and the thickness are also needed, and a ray trace of the actual lens form is the safer check for high minus powers on wrapped frames. Second, for the steep $-8.00$~D lens studied here, adjusting only the spherical power via Martin's tangential formula leaves $-1.339$~D of induced cylinder (and #R(data, "wrap8_post_comp_res_D")~D of residual tangential error); compensating cylinder and axis was not traced here and requires separate verification alongside distinct ordered and focimeter targets.
 
 For progressive lenses that follow Minkwitz's relation, the floor $2 "Add"\/L$ gives a simple lower limit on the steepest lateral gradient along the corridor. A shorter corridor or a higher addition raises it. The floor does not predict whether a patient will adapt.
 
@@ -334,7 +335,7 @@ The next step is a bench study. We propose measuring lenses of known form on cal
 
 *Commercial disclosures.* The author is developing separate proprietary software for batch laboratory verification and remake triage. The repository also advertises a paid quality-assurance pack for optical laboratories and a commercial chairside reference suite. None of these products is part of this preprint. The materials are not cleared medical devices, prescribing directives, or regulatory opinions.
 
-*Availability.* Proofs, simulation code, the demonstration script, and receipts are released under Apache-2.0 at #link("https://github.com/hamiltoneyeinc/p05-spectacle-remake-auditor") and on Zenodo (#doi_link("10.5281/zenodo.25332627")\; concept DOI #doi_link("10.5281/zenodo.25052803")). FormalGen is at #link("https://github.com/lamm-mit/FormalGen"). Both solvers ran offline in a `bwrap` sandbox without network access.
+*Availability.* Proofs, simulation code, the demonstration script, and receipts are distributed under Apache-2.0 at #link("https://github.com/hamiltoneyeinc/p05-spectacle-remake-auditor") (Zenodo DOI #doi_link("10.5281/zenodo.25332627")\; concept DOI #doi_link("10.5281/zenodo.25052803")). FormalGen is at #link("https://github.com/lamm-mit/FormalGen"). Both solvers ran offline in a `bwrap` sandbox without network access.
 
 *Missing build inputs.* The public tree does not contain everything needed to rebuild the proofs or replay the study. Rebuilding the proofs also requires a Lean project with Mathlib and FormalGen's `Static` module. Replaying the study also requires the FormalGen driver and its summary, the replay script, and the sandbox runner. The study driver contains absolute paths from the original workspace, and the raw solver output is not stored.
 
