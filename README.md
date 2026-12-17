@@ -6,7 +6,7 @@
 
 [Paper (PDF)](paper/paper.pdf) · [Typst source](paper/paper.typ) · [Figure script](paper/make_figures.py) · [Results](evidence/results.json) · [Expected gates](evidence/expected.json) · [Historical receipt](evidence/receipt.json) · [Lean audit](evidence/lean_audit.json) · [Demo](demo/remake_auditor_demo.py) · [Lean proofs](lean/) · [License](LICENSE)
 
-- **Preprint PDF (8 pages, v1.1.0):** [`paper/paper.pdf`](paper/paper.pdf) (SHA-256 `ce5b4c16579f4b2a89dc1f9d225ee28c0f8a474165beba34ab39363e8c103260`)
+- **Preprint PDF (8 pages, v1.1.0):** [`paper/paper.pdf`](paper/paper.pdf) (SHA-256 `794c00f0028f94fac003f5f85fd4903e5f2a96d81ba5286d486e7be9d62d7669`)
 - **Zenodo DOI (`v1.1.0`):** [`10.5281/zenodo.25332627`](https://doi.org/10.5281/zenodo.25332627) (evergreen concept DOI: [`10.5281/zenodo.25052803`](https://doi.org/10.5281/zenodo.25052803); historical `v1.0.0`: [`10.5281/zenodo.25052804`](https://doi.org/10.5281/zenodo.25052804))
 
 ## Abstract

@@ -359,8 +359,9 @@ typst compile --root . --creation-timestamp 1797465600 paper/paper.typ paper/pap
 - Version 1.0.0 called remakes one of the largest recurring costs of laboratories and practices without a source. This version makes no ranking. Martin's formulas, Prentice's rule, and the 27~mm rotation distance are standard, but v1.0.0 gave no source for them and none is added here.
 - Version 1.0.0 disclosed the proprietary software but not the paid pack or the reference suite.
 
-The preserved `evidence/receipt.json` lists a PDF digest (`e2a8875a...`) from an earlier build, which differs from the released v1.0.0 PDF (`090155b1...`). References use author-year Harvard style with clickable DOI and arXiv links. Historical PMIDs are retained as structured metadata in `paper/refs.yml`.
+The preserved `evidence/receipt.json` lists a PDF digest (`e2a8875a...`) that differs from the released v1.0.0 PDF (`090155b1...`). References use author-year Harvard style with clickable DOI and arXiv links. Historical PMIDs are retained as structured metadata in `paper/refs.yml`.
 
-#show bibliography: set text(size: 8.8pt)
-#show bibliography: set par(leading: 0.48em, spacing: 0.34em)
+#pagebreak()
+#show bibliography: set text(size: 9pt)
+#show bibliography: set par(leading: 0.50em, spacing: 0.40em)
 #bibliography("refs.yml", style: "harvard-cite-them-right", title: [References])
