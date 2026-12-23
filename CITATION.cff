@@ -1,13 +1,13 @@
 cff-version: 1.2.0
-message: "If you cite this work, please cite the validation paper and reproducible FormalGen/Lean/3D-Snell kit."
+message: "If you cite this work, please cite the validation paper and reproducible thick-toric/FormalGen/Lean verification kit."
 title: "Formal Separation of Ordered Prescription, Lensometer Target, and As-Worn Spectacle Power"
 authors:
   - family-names: Hamilton
     given-names: Christopher
     orcid: "https://orcid.org/0009-0007-5367-8615"
     email: christopherhamiltonresearch@gmail.com
-version: 1.1.0
-date-released: 2026-12-17
-doi: "10.5281/zenodo.25332627"
+version: 1.2.0
+date-released: 2026-12-23
+doi: "10.5281/zenodo.25565159"
 repository-code: "https://github.com/hamiltoneyeinc/p05-spectacle-remake-auditor"
 license: Apache-2.0

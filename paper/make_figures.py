@@ -1,21 +1,20 @@
 #!/usr/bin/env python3
-"""Generate the two figures of paper/paper.typ as vector PDFs.
+"""Generate the three figures of paper/paper.typ as vector PDFs.
 
 Run from the repository root: python3 paper/make_figures.py
 Add --png to also write 300-DPI previews, which the paper does not use.
 
-The release stores only rounded headline values, so the curves and the surface map are recomputed here in
-NumPy with the equations of sim/p05_sandbox_worker.py. check_receipts() first requires that this port
-reproduces every numeric value in evidence/results.json to its stored precision and that every stored gate
-still holds. It also checks the values quoted in the paper that the receipts do not contain. The run stops on
-any disagreement. The port repeats the published equations, so agreement confirms the receipts and is not an
-independent test of the method. Figures are drawn at their placed width, so font sizes print at true size.
+The release stores only rounded headline values for the original spherical/PAL study, so Figures 1 and 2
+recompute those curves in NumPy with the equations of sim/p05_sandbox_worker.py and require exact agreement
+with evidence/results.json. Figure 3 verifies evidence/harris_thick_audit.json directly against a live run of
+sim/p05_harris_thick_audit.py. Figures are drawn at their placed width, so font sizes print at true size.
 """
 import argparse
 import hashlib
 import json
 import math
 import re
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -26,6 +25,9 @@ import numpy as np
 from matplotlib import font_manager
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "sim"))
+import p05_harris_thick_audit as harris_audit
+
 OUT = ROOT / "paper" / "figures"
 
 
@@ -491,7 +493,7 @@ def fig1_oblique_wrap(study, png):
         ax.plot(ANGLES, [abs(row["C"]) for row in sweep[name]], zorder=4, **LENS_STYLE[name], **MARK)
     dense = np.linspace(0.0, WRAP_DEG, 200)
     ax.plot(dense, np.abs(martin(FROZEN["wrap_breakdown_S_D"], N_HIGH, dense)[1]), linestyle=":", linewidth=1.4,
-            color=BLACK, zorder=5, label="−8 D, Martin")
+            color=BLACK, zorder=5, label="−8 D, thin-lens")
     tilt_axis(ax, ALERT_D + 0.05)
     ax.set_ylim(0, 2.0)
     ax.set_yticks([0, 0.5, 1.0, 1.5, 2.0])
@@ -574,13 +576,115 @@ def fig2_minkwitz_map(study, png):
     save(fig, "fig2_minkwitz_map", png)
 
 
+def check_harris_audit():
+    """Verify evidence/harris_thick_audit.json matches a fresh run of sim/p05_harris_thick_audit.py."""
+    stored = load("harris_thick_audit.json")
+    fresh = harris_audit.run_full_audit()
+    require(stored["summary"] == fresh["summary"], "stored and recomputed Harris thick-toric summaries agree")
+    a4 = fresh["A4_toric_arms_and_gates"]
+    require(a4["max_coddington_diff_D"] < 1e-9, "Coddington verification gate (< 1e-9 D)")
+    require(a4["rotational_covariance_37deg_err_D"] < 1e-7, "rotational covariance gate")
+    require(a4["untilted_recovery_err_D"] < 1e-9, "untilted recovery gate")
+    print(
+        f"Harris thick-toric receipts agree: {len(stored['summary'])} summary values verified "
+        f"(max Coddington diff {a4['max_coddington_diff_D']:.2e} D)"
+    )
+    return fresh
+
+
+def fig3_harris_chief_ray(harris_data, png):
+    """Two-panel vector figure: (a) chief-ray aim vs reference surface; (b) base-curve x thickness factorial."""
+    fig = plt.figure(figsize=(WIDTH, 3.05))
+    arms = harris_data["A4_toric_arms_and_gates"]["arms"]
+    fact = harris_data["A2_zero_thickness_and_factorial"]["factorial_harris_comp"]
+    ref = harris_data["A3_reference_surfaces"]["harris_comp_front_vertex_aim"]
+
+    # (a) Residual tangential power and cylinder magnitudes across compensation & chief-ray conventions
+    ax = add_axes_inches(fig, 0.56, 0.62, 2.74, 2.08)
+    labels = ["Sphere\n(front)", "Harris\n(front)", "Harris\n(rear)", "Harris\n(gaze)", "Exact A\n(gaze)"]
+    cases = [
+        arms["p05_spherical_tan_comp"]["front_vertex"]["torus_u"],
+        arms["harris_approx_toric_comp"]["front_vertex"]["torus_u"],
+        arms["harris_approx_toric_comp"]["rear_vertex"]["torus_u"],
+        arms["harris_approx_toric_comp"]["fixed_exit_rear_vertex"]["torus_u"],
+        arms["harris_exact_ang_toric_comp"]["fixed_exit_rear_vertex"]["torus_u"],
+    ]
+    x = np.arange(len(labels))
+    w = 0.36
+    res_ft = [abs(c["res_Ft_D"]) for c in cases]
+    res_c = [abs(c["C_D"]) for c in cases]
+    b1 = ax.bar(x - w / 2, res_ft, width=w, color=VERMILLION, edgecolor=BLACK, linewidth=0.5, label="|Tangential residual|", zorder=3)
+    b2 = ax.bar(x + w / 2, res_c, width=w, color=BLUE, edgecolor=BLACK, linewidth=0.5, label="|Residual cylinder|", zorder=3)
+    ax.axhline(ALERT_D, linestyle="--", linewidth=0.9, color=BLACK, zorder=4)
+    ax.text(4.42, ALERT_D + 0.03, "0.25 D", ha="right", va="bottom", bbox=MASK, zorder=5)
+    # Annotate key residual magnitudes cleanly without clipping the 0.25 D reference line
+    for idx, rect in enumerate(b1):
+        h = rect.get_height()
+        dx = -0.04 if idx == 3 else 0.0
+        ax.text(rect.get_x() + rect.get_width() / 2 + dx, h + 0.035, f"{h:.3f}", ha="center", va="bottom",
+                fontsize=6.9, bbox=dict(facecolor="white", edgecolor="none", pad=0.4), zorder=6)
+    for idx, rect in enumerate(b2):
+        h = rect.get_height()
+        if idx == 0:
+            ax.text(rect.get_x() + rect.get_width() / 2, h + 0.03, f"{h:.3f}", ha="center", va="bottom",
+                    fontsize=6.9, zorder=6)
+        elif idx == 1:
+            ax.text(rect.get_x() + rect.get_width() / 2 + 0.03, h + 0.012, f"{h:.3f}", ha="center", va="bottom",
+                    fontsize=6.4, color=BLACK, bbox=dict(facecolor="white", edgecolor="none", pad=0.25), zorder=6)
+        elif idx == 3:
+            ax.text(rect.get_x() + rect.get_width() / 2 + 0.05, h + 0.03, f"{h:.3f}", ha="center", va="bottom",
+                    fontsize=6.9, bbox=dict(facecolor="white", edgecolor="none", pad=0.4), zorder=6)
+    vs_delta = abs(ref["delta_vs_minus_back_plane_Ft_D"])
+    ax.text(
+        2.6, 0.72,
+        f"27 mm vertex sphere vs.\nback vertex plane: {vs_delta:.3f} D",
+        ha="center", va="center", fontsize=7.5,
+        bbox=dict(facecolor="white", edgecolor=GRID, linewidth=0.5, pad=2.5),
+        zorder=5,
+    )
+    ax.set_xticks(x, labels)
+    ax.set_ylim(0, 1.55)
+    ax.set_yticks([0.0, 0.25, 0.50, 0.75, 1.00, 1.25, 1.50])
+    ax.set_ylabel("Residual magnitude (D)")
+    ax.set_title("(a) Compensation and chief-ray aim (−8 D, 8-base)")
+    add_grid(ax)
+    ax.legend(loc="upper right", **LEGEND)
+
+    # (b) Matched base curve x thickness factorial under Harris compensation (front-vertex vs fixed exiting gaze)
+    ax = add_axes_inches(fig, 4.02, 0.62, 2.66, 2.08)
+    tcs = [0.01, 1.5, 2.0]
+    series = [
+        ("front_vertex", 8, VERMILLION, "o", "-", "8-base, front vertex"),
+        ("front_vertex", 1, BLUE, "s", "-", "1-base, front vertex"),
+        ("fixed_exit_rear_vertex", 8, VERMILLION, "o", "--", "8-base, fixed gaze"),
+        ("fixed_exit_rear_vertex", 1, BLUE, "s", "--", "1-base, fixed gaze"),
+    ]
+    for aim, base, color, marker, ls, label in series:
+        ys = [abs(fact[aim][f"F1_{base}D_tc_{tc:.2f}mm"]["res_Ft_D"]) for tc in tcs]
+        ax.plot(tcs, ys, color=color, marker=marker, linestyle=ls, markersize=4.3, label=label, zorder=4, **MARK)
+    ax.axhline(ALERT_D, linestyle="--", linewidth=0.9, color=BLACK, zorder=2)
+    ax.text(0.05, ALERT_D + 0.008, "0.25 D", ha="left", va="bottom", bbox=MASK, zorder=5)
+    ax.set_xlim(-0.08, 2.15)
+    ax.set_xticks([0.0, 0.5, 1.0, 1.5, 2.0])
+    ax.set_ylim(0, 0.30)
+    ax.set_yticks([0.0, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30])
+    ax.set_xlabel("Center thickness (mm)")
+    ax.set_ylabel("|Tangential residual| (D)")
+    ax.set_title("(b) Lens form and thickness (Harris comp., 22.36°)")
+    add_grid(ax)
+    ax.legend(loc="upper left", fontsize=7.6, **{k: v for k, v in LEGEND.items() if k != "fontsize"})
+    save(fig, "fig3_harris_chief_ray", png)
+
+
 def main():
     parser = argparse.ArgumentParser(description="Check the P05 receipts and draw the paper figures.")
     parser.add_argument("--png", action="store_true", help="also write 300-DPI PNG previews")
     png = parser.parse_args().png
     study = check_receipts()
+    harris_data = check_harris_audit()
     fig1_oblique_wrap(study, png)
     fig2_minkwitz_map(study, png)
+    fig3_harris_chief_ray(harris_data, png)
 
 
 if __name__ == "__main__":

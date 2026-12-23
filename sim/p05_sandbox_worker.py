@@ -4,11 +4,11 @@ Independent non-circular falsifiers for Spectacle & PAL Remake Auditor:
 1. Frozen analytical predictions check (Keating invariants, Prentice 3.00 PD, quintic PAL peak gradient).
 2. Independent 3D float64 JAX non-paraxial vector-Snell thick-lens oblique ray tracer:
    - Active Snell focusing compression check (> 1000x vs unrefracted baseline; fails if Snell disabled).
-   - 3-level differential ray-bundle convergence (h = 0.04, 0.02, 0.01 mm, r = 2.0, Celik GCI <= 0.5%).
-   - Thin-lens small-tilt convergence to Martin's formula (-4.00 D, n = 1.50, 10 deg, err <= 0.02 D).
-   - High-power wrapped thick-meniscus breakdown (-8.00 D, n = 1.67, B = +1.00 D, tc = 1.5 mm, 20 deg wrap)
-     exposing >= 0.25 D divergence from thin-lens Martin's rule!
-   - Full tilt/wrap sweep (0..20 deg) across CR-39 (-2, -4, +4 D) and high-index 1.67 (-6, -8 D).
+   - 3-level differential ray-bundle convergence (h = 0.20, 0.10, 0.05 mm, r = 2.0, Celik GCI <= 0.5%).
+   - Thin-lens small-tilt convergence to the tilted thin-lens equations (-4.00 D, n = 1.50, 10 deg, err <= 0.02 D).
+   - High-power wrapped thick-meniscus breakdown (-8.00 D, n = 1.67, B = +8.00 D, tc = 2.0 mm, 22.36 deg RSS wrap)
+     exposing >= 0.25 D divergence from the thin-lens tilt formula, alongside a flat 1-base comparator (20 deg).
+   - Full tilt/wrap sweep (0..22.36 deg) across CR-39 (-2, -4, +4 D) and high-index 1.67 (-8 D, 1-base and 8-base).
    - 3D vector-Snell vertical prism verification at y_read = 10 mm for OD -1.00 D / OS -4.00 D (thin-limit
      <= 0.05 PD vs Prentice 3.00 PD + thick meniscus deviation).
 3. Independent 2D nonlinear Weingarten differential-geometry surface curvature solver on a smooth quintic

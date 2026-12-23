@@ -1,3 +1,16 @@
+alonso2019:
+  type: book
+  author:
+    - "Alonso, José"
+    - "Gómez-Pedrero, José A."
+    - "Quiroga, Juan A."
+  title: "Modern Ophthalmic Optics"
+  publisher: "Cambridge University Press"
+  date: 2019
+  serial-number:
+    doi: "10.1017/9781316275474"
+    isbn: "9781107110748"
+
 ansiz801:
   type: misc
   author:
@@ -5,6 +18,71 @@ ansiz801:
   title: "ANSI Z80.1-2020: Prescription Ophthalmic Lenses, Recommendations"
   publisher: "The Vision Council"
   date: 2020
+
+atchison1992:
+  type: article
+  author:
+    - "Atchison, David A."
+  title: "Spectacle lens design: a review"
+  parent:
+    type: periodical
+    title: "Applied Optics"
+    volume: 31
+    issue: 19
+  date: 1992
+  page-range: 3579-3585
+  serial-number:
+    doi: "10.1364/AO.31.003579"
+    pmid: "20725328"
+
+atchison2024a:
+  type: article
+  author:
+    - "Atchison, David A."
+    - "Cooke, David L."
+  title: "Refractive errors occurring with tilt of intraocular lenses"
+  parent:
+    type: periodical
+    title: "Ophthalmic and Physiological Optics"
+    volume: 44
+    issue: 1
+  date: 2024
+  page-range: 177-181
+  serial-number:
+    doi: "10.1111/opo.13249"
+    pmid: "37962250"
+
+atchison2024b:
+  type: article
+  author:
+    - "Atchison, David A."
+    - "Cooke, David L."
+  title: "Change in refractive errors with changes in IOL parameters"
+  parent:
+    type: periodical
+    title: "Ophthalmic and Physiological Optics"
+    volume: 44
+    issue: 3
+  date: 2024
+  page-range: 593-604
+  serial-number:
+    doi: "10.1111/opo.13294"
+
+blendowske2002:
+  type: article
+  author:
+    - "Blendowske, Ralf"
+  title: "Oblique central refraction in tilted spherocylindrical lenses"
+  parent:
+    type: periodical
+    title: "Optometry and Vision Science"
+    volume: 79
+    issue: 1
+  date: 2002
+  page-range: 68-73
+  serial-number:
+    doi: "10.1097/00006324-200201000-00015"
+    pmid: "11828901"
 
 celik2008:
   type: article
@@ -26,6 +104,38 @@ celik2008:
   serial-number:
     doi: "10.1115/1.2960953"
 
+harris2002:
+  type: article
+  author:
+    - "Harris, W. F."
+  title: "Tilted power of thin lenses"
+  parent:
+    type: periodical
+    title: "Optometry and Vision Science"
+    volume: 79
+    issue: 8
+  date: 2002
+  page-range: 512-515
+  serial-number:
+    doi: "10.1097/00006324-200208000-00014"
+    pmid: "12199544"
+
+harris2006:
+  type: article
+  author:
+    - "Harris, W. F."
+  title: "Sequential tilt and tilted power of thin lenses"
+  parent:
+    type: periodical
+    title: "Optometry and Vision Science"
+    volume: 83
+    issue: 4
+  date: 2006
+  page-range: 249-253
+  serial-number:
+    doi: "10.1097/01.opx.0000214327.65375.5a"
+    pmid: "16614571"
+
 keating1981:
   type: article
   author:
@@ -41,6 +151,38 @@ keating1981:
   serial-number:
     doi: "10.1097/00006324-198110000-00006"
     pmid: "7304708"
+
+keating1993:
+  type: article
+  author:
+    - "Keating, Michael P."
+  title: "Oblique central refraction in spherocylindrical lenses tilted around an off-axis meridian"
+  parent:
+    type: periodical
+    title: "Optometry and Vision Science"
+    volume: 70
+    issue: 10
+  date: 1993
+  page-range: 785-791
+  serial-number:
+    doi: "10.1097/00006324-199310000-00002"
+    pmid: "8247479"
+
+keating1995:
+  type: article
+  author:
+    - "Keating, Michael P."
+  title: "Oblique central refraction in spherocylindrical corrections with both faceform and pantoscopic tilt"
+  parent:
+    type: periodical
+    title: "Optometry and Vision Science"
+    volume: 72
+    issue: 4
+  date: 1995
+  page-range: 258-265
+  serial-number:
+    doi: "10.1097/00006324-199504000-00006"
+    pmid: "7609951"
 
 marom2026:
   type: misc

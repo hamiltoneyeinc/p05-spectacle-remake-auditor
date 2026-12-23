@@ -1,62 +1,56 @@
 # Formal Separation of Ordered Prescription, Lensometer Target, and As-Worn Spectacle Power
 
-> **Status: Preprint — not yet peer reviewed.** All formal Lean 4 theorems verify mathematical properties of the stated optical/physical models (`[propext, Classical.choice, Quot.sound]` only); numerical solvers and modeled witnesses are not clinical prescribing directives or regulatory clearances.
+> **Status: Preprint — not yet peer reviewed.** All formal Lean 4 theorems verify mathematical properties of the stated thin-lens optical models (`[propext, Classical.choice, Quot.sound]` only); numerical solvers and modeled witnesses are not clinical prescribing directives or regulatory clearances.
 
 **Author:** Christopher Hamilton, O.D. (ORCID [0009-0007-5367-8615](https://orcid.org/0009-0007-5367-8615); `christopherhamiltonresearch@gmail.com`)
 
-[Paper (PDF)](paper/paper.pdf) · [Typst source](paper/paper.typ) · [Figure script](paper/make_figures.py) · [Results](evidence/results.json) · [Expected gates](evidence/expected.json) · [Historical receipt](evidence/receipt.json) · [Lean audit](evidence/lean_audit.json) · [Demo](demo/remake_auditor_demo.py) · [Lean proofs](lean/) · [License](LICENSE)
+[Paper (PDF)](paper/paper.pdf) · [Typst source](paper/paper.typ) · [Thick-toric audit](sim/p05_harris_thick_audit.py) · [Pytest suite](sim/test_p05_harris_thick_audit.py) · [Harris receipts](evidence/harris_thick_audit.json) · [Figure script](paper/make_figures.py) · [Baseline results](evidence/results.json) · [Lean proofs](lean/) · [License](LICENSE)
 
-- **Preprint PDF (8 pages, v1.1.0):** [`paper/paper.pdf`](paper/paper.pdf) (SHA-256 `794c00f0028f94fac003f5f85fd4903e5f2a96d81ba5286d486e7be9d62d7669`)
-- **Zenodo DOI (`v1.1.0`):** [`10.5281/zenodo.25332627`](https://doi.org/10.5281/zenodo.25332627) (evergreen concept DOI: [`10.5281/zenodo.25052803`](https://doi.org/10.5281/zenodo.25052803); historical `v1.0.0`: [`10.5281/zenodo.25052804`](https://doi.org/10.5281/zenodo.25052804))
+- **Preprint PDF (11 pages, v1.2.0):** [`paper/paper.pdf`](paper/paper.pdf) (SHA-256 `ae1dfadfdfa394e2d11bbdf78bcf08c520f1b6ff3f0cfe76e67f2f4affd1d74f`)
+- **Zenodo DOI (`v1.2.0`):** [`10.5281/zenodo.25565159`](https://doi.org/10.5281/zenodo.25565159) (evergreen concept DOI: [`10.5281/zenodo.25052803`](https://doi.org/10.5281/zenodo.25052803); prior versions: `v1.1.0` [`10.5281/zenodo.25332627`](https://doi.org/10.5281/zenodo.25332627), `v1.0.0` [`10.5281/zenodo.25052804`](https://doi.org/10.5281/zenodo.25052804))
 
 ## Abstract
-Eyeglasses can match their order on a bench focimeter (lensometer) and still blur or distort vision on the face. One reason is that three powers are easily conflated: the ordered prescription, the untilted focimeter target, and the power delivered by a tilted, wrapped frame. We formalize this separation in Lean 4. Machine-checked proofs cover the dioptric power matrix, a lower bound on tilt-induced cylinder under Martin's formulas, the equivalence of prism and anisometropia limits under Prentice's rule, and a mean-value floor on the corridor slope of progressive lenses. Two numerical solvers then test the approximations. A vector-Snell ray trace reproduces Martin's cylinder for a thin `-4.00 D` lens to `2.80 × 10^-5 D`. For a thick `-8.00 D` wrap lens with an `8 D` front surface at `22.36°`, the tangential power differs from Martin's formula by `0.333 D`. Compensation with that formula still misses the tangential target by `0.264 D` and leaves `-1.339 D` of induced cylinder. At the same tilt, a flatter `-8.00 D` lens differs by only about `0.124 D`, so lens form matters as well as power and tilt. A curvature solver recovers Minkwitz's ratio of `2` to `0.0036%` at the corridor midpoint of one model surface. The ray traces cover centered spherical lenses in primary gaze. This is not clinical validation, which requires focimeter measurements and prospective tracking of adaptation and remakes.
+Eyeglasses can verify accurately on an untilted bench focimeter (lensometer) and still blur or distort vision on the face when frame tilt is left uncompensated. To separate the clinical refraction from the flat focimeter target and the power delivered behind a tilted frame, we pair machine-checked algebraic proofs of the standard thin-lens chain with 3D non-paraxial vector-Snell ray tracing and nonlinear surface curvature checks. For a spherical lens in air, W. F. Harris's thin-lens tilt matrix reduces identically to the scalar tilted thin-lens equations (often called Martin's tilt formulas in U.S. dispensing) to `1.78 × 10^-15 D`. On a thin `-4.00 D` lens at `10°`, 3D ray tracing matches the thin-lens cylinder to `2.80 × 10^-5 D`. On an uncompensated thick `-8.00 D` sports-wrap lens (`8 D` front curve, `2.0 mm` thickness, `n = 1.67`) tilted at `22.36°`, the traced tangential power is `0.333 D` stronger in minus-power magnitude than the thin-lens prediction (`-10.092 D` vs. `-9.759 D`, signed difference `-0.333 D`: `-0.031 D` from the first-order tilt factor present even at zero thickness, plus `-0.302 D` from finite lens form). Applying full two-meridian Harris thin-lens compensation and tracing the resulting thick toric lens reduces residual cylinder relative to matched sphere-only compensation (`-1.339 D` front vertex, `-1.214 D` rear vertex, `-1.184 D` fixed exiting gaze) to `-0.173 D`, `-0.051 D`, and `-0.022 D` respectively. Chief-ray aim moves the tangential residual from `-0.264 D` (front vertex) to `-0.099 D` (rear vertex) and `-0.061 D` (fixed exiting gaze ray), whereas switching the reference surface between a `27 mm` vertex sphere and the back-vertex plane shifts tangential power by under `0.02 D` (`-0.0119 D` compensated). A curvature solver also recovers Minkwitz's ratio of `2` to `0.0036%` at the corridor midpoint of a model progressive lens. These numerical results are not clinical validation, which requires calibrated focimeter measurements and prospective wearer studies.
 
 ## Verified Key Findings
-- **Unmodified FormalGen Static Proof Artifact (`84c9d2a5`):** 34 Lean 4.12.0 theorems and 60 audited declarations (`accepted = True`, zero `sorry`, standard axioms only).
-- **Library (`OptoFormalWave2.SpectacleOptics`, 7 theorems) & Bridges (`Projects.P05`, 4 bridges; all 11 audited in `lean/Projects/P05Audit.lean`):** Four bridges transfer Martin's induced-cylinder bound, the Mean-Value-Theorem floor on doubled corridor power slope (`2 |P'(c)| >= 2 Add / L`, equivalently `|P'(c)| >= Add / L`), Prentice vertical-fusion anisometropia equivalence, and candidate output equality (with `dSE_pose` subtracting ordered `S_0`) to FormalGen's emitted objects; Keating power-matrix trace/determinant/transposition invariance, the `20°` high-wrap witness (`|C_ind| > 1.07 D`), and the paraxial Minkwitz quotient identity reside in `OptoFormalWave2` without FormalGen bridges.
-- **Independent 3D Non-Paraxial Vector-Snell Thick-Lens Falsifier (`bwrap` sandbox):**
-  - Active Snell refraction focusing compression approximately `1.40e+07x` (gate `1000`); 3-level bundle GCI `0.0012%` (`p = 2.000`, `AR = 0.99997`).
-  - Thin-lens Martin convergence at `-4.00 D, 10°`: cylinder error `2.80e-05 D` (largest meridional error approximately `0.0007 D`); Prentice thin-lens prism (`OD -1.00 D / OS -4.00 D`, `10 mm`): `3.0095 Δ` (`0.0095 Δ` error; `+0.049 Δ` on thick meniscus lenses).
-  - **Lens-Form & Tilt Wrap Breakdown:** At equal tilt, a flat 1-base `-8.00 D` lens (`1.5 mm` center thickness) stays near `0.089 D` (`20°`) and `0.124 D` (`22.36°`), whereas an 8-base `-8.00 D` wrap lens (`2.0 mm` thickness, back power `-16.08 D`) reaches `0.247 D` (`20°`) and `0.333 D` (`22.36°` RSS; `0.330 D` exact `22.27°` orthogonal) and retains `0.264 D` tangential error plus `-1.339 D` cylinder even after Martin-compensated spherical power (`-6.558 D`). By contrast, a `+4.00 D` lens with the same `8 D` front power (at index `1.50` and `4.2 mm` thickness) errs by only approximately `0.047 D` at `22.36°`, showing that front power alone does not determine the error.
-- **Independent 2D Nonlinear Weingarten PAL Solver (`0.4 -> 0.2 -> 0.1 mm`, `r = 2.0`):** Observed order `p = 2.012`, fine GCI `0.0163%`, midpoint Minkwitz ratio `2.00007` (error `0.0036%`), `2.137 D` surface astigmatism `4 mm` off the corridor, and grid-edge map maximum `4.30 D` at `8.1 mm` (falling from `4.44 D` on the `0.4 mm` grid as the margin narrows).
+- **Two-Meridian Harris Compensation & Chief-Ray Sensitivity (`sim/p05_harris_thick_audit.py`, `v1.2.0`):**
+  - Harris's thin-lens tilt matrix matches the scalar tilted thin-lens equations for spheres in air to `1.78e-15 D`, matches its 2×2 tensor form to `7.11e-15 D`, and reproduces Atchison & Cooke (2024b) Table 1 Example 2 (`+17.94 / -2.64 × 66.3°` under assumed `n_a = 1.336`).
+  - Coddington differential-vergence cross-checks along the same traced chief ray match Richardson-extrapolated 3D vector-Snell thick-toric ray tracing to `9.20e-12 D` (24-case core arms), `1.99e-11 D` (18-case base × thickness factorial), `1.28e-11 D` (3 orthogonal-angle comparators), and `1.00e-10 D` (72-case test grid), with `37°` rotational covariance error `4.65e-12 D` and untilted recovery error `1.35e-13 D`.
+  - On the `-8.00 D`, 8-base wrap lens (`2.0 mm`, `n = 1.67`, `22.36°`), full two-meridian Harris compensation (`-6.558 / -1.110 × 180°` in local tilt-plane coordinates where `180°` is the local sagittal tilt axis) cuts residual cylinder relative to matched sphere-only compensation (`-1.339 D`, `-1.214 D`, `-1.184 D`) down to `-0.173 D` (front-vertex aim), `-0.051 D` (rear-vertex aim), and `-0.022 D` (fixed exiting gaze ray), while shifting tangential residual from `-0.264 D` to `-0.099 D` and `-0.061 D` (`-0.036 D` with the exact zero-thickness Snell factor).
+  - Holding the exiting chief ray fixed, a `27 mm` vertex sphere differs from the tilted back-vertex plane by `-0.0119 D` (compensated) and `-0.0178 D` (uncompensated), and from the gaze-normal tangent plane by `+0.00024 D`. Barrel vs. tire circular toroids agree within `0.000066 D` (front vertex) and `0.000000 D` (rear vertex), whereas approximating a toric lens with two spherical traces biases `F_s` by `-0.00557 D`.
+  - At `0.01 mm` thickness, equiconcave (`-4 D`), flat (`+1 D`), and steep (`+8 D`) lenses all collapse within `0.0015 D` (`max 0.0014 D`) of exact zero-thickness Snell (`-9.791 D`), showing finite thickness interacting with steep curvature drives the lens-form error.
+- **Unmodified FormalGen Static Proof Artifact & Lean 4 Companion Theorems (preserved unchanged from `v1.0.0`, Appendix A):**
+  - 34 FormalGen static theorems (`60` audited declarations, commit `84c9d2a5`) plus `11` companion theorems (`7` in `OptoFormalWave2.SpectacleOptics`, `4` bridges in `Projects.P05`, all audited in `lean/Projects/P05Audit.lean`, zero `sorry`, standard axioms only).
+- **Baseline 3D Spherical & 2D Nonlinear Weingarten PAL Solver (`sim/p05_sandbox_worker.py`, `10/10` gates):**
+  - Active Snell focusing compression `1.40e+07x`; thin-lens cylinder error `2.80e-05 D` (`-4.00 D, 10°`); Prentice thin-lens prism `3.0095 Δ` (`0.0095 Δ` error; `3.049 Δ` thick); PAL midpoint Minkwitz ratio `2.00007` (`0.0036%` error, GCI `0.0163%`, `p = 2.012`), `2.137 D` at `4 mm`, grid-edge max `4.30 D` at `8.1 mm`, and `0.0113 D` nonlinear on-corridor astigmatism at `y = +4 mm`.
 
-## Verify Released Artifacts & Reproduce Figures, Paper & Demo (Offline)
-To verify the integrity of the downloaded release files without rebuilding:
+## Verify Released Artifacts & Reproduce Offline
+To verify file integrity:
 
 ```bash
-sha256sum -c SHA256SUMS
+sha256sum -c --strict SHA256SUMS
 ```
 
-To regenerate the two vector figures (which recompute all 55 numeric receipt values, 8 proof-record values, and 8 derived solver values in NumPy) and manuscript PDF from source (requires Python 3.12+ with `numpy`, `matplotlib` — release PDFs were rendered with `matplotlib 3.11.2` and embed its producer string — the `Liberation Sans` system font, and `typst 0.15.1`):
+To regenerate the v1.2.0 thick-toric receipts, run the full 5-test pytest suite, regenerate all three vector PDFs (verifying all 55 baseline numeric values, 8 proof-record values, 8 derived values, and 54 Harris thick-toric summary values), and compile `paper/paper.pdf` completely offline (Python 3.12+ with `numpy`, `matplotlib 3.11.2`, `pytest`, Liberation Sans font, and `typst 0.15.1`):
 
 ```bash
+python3 sim/p05_harris_thick_audit.py
+pytest -v sim/test_p05_harris_thick_audit.py
 python3 paper/make_figures.py
 typst compile --root . --creation-timestamp 1797465600 paper/paper.typ paper/paper.pdf
 ```
 
-To run the standalone closed-form remake auditor demonstration script:
+To run the standalone closed-form demonstration script:
 
 ```bash
 python3 demo/remake_auditor_demo.py
 ```
 
-*(Note on `demo/remake_auditor_demo.py`: the demo evaluates the closed-form model, accepts tilts `0° <= theta < 45°` (strictly below `45°`, beyond the FormalGen proof domain's `~30°` cap), and outputs an untested heuristic flag `high_wrap_thick_raytrace_recommended`.)*
-
-External-environment proof & numerical-driver replay commands (not self-contained in this public archive; require the unbundled inputs listed below):
-
-```bash
-# Inside an external Lean 4.12.0 + Mathlib + FormalGen (Static) project:
-lake build OptoFormalWave2.SpectacleOptics Projects.P05 Projects.P05Audit
-# Numerical study driver (consumes existing proof summaries inside the external JAX + NumPy + bwrap environment;
-# the historical full-replay entry point recorded in evidence/receipt.json is the unbundled verify_p05.sh):
-python3 sim/run_p05_study.py
-```
-
-*(Note on byte-for-byte regeneration and historical receipts: Using a different `matplotlib` version updates the PDF producer metadata inside `paper/figures/*.pdf` and changes the SHA-256 digests of regenerated PDFs relative to `SHA256SUMS`, even when plotted geometry matches. Historical v1.0.0 raster figures `paper/fig1_p05_oblique_wrap_breakdown.png` and `paper/fig2_p05_minkwitz_weingarten.png` are preserved alongside the new vector `paper/figures/*.pdf` so their SHA-256 digests in `evidence/receipt.json` remain verifiable in the archive. The preserved `evidence/receipt.json` records PDF digest `e2a8875a...`, which differs from the locked v1.0.0 PDF `090155b1...` and the v1.1.0 PDF above.)*
+Historical Lean 4 proof rebuild (`lake build OptoFormalWave2.SpectacleOptics Projects.P05 Projects.P05Audit`) and the original JAX sandbox runner (`sim/run_p05_study.py`) require their external Lean 4.12.0 + Mathlib + FormalGen / JAX environments. All v1.0.0 Lean sources, historical receipts, and historical raster PNGs are preserved unchanged.
 
 ## Release History
-- **v1.1.0 (2026-12-17):** Rewrites the manuscript to Rule 18 house style with clickable DOI and arXiv links across references (`paper/refs.yml`, preserving PubMed IDs and exact Celik `p. 078001`), adds pure `Liberation Sans` vector PDFs (`paper/make_figures.py`, verifying 55 numeric receipt values, 8 proof-record values, and 8 derived values in NumPy), corrects v1.0.0 inaccuracies on exact bridge scope (4 of 11 companion theorems), equal-tilt lens-form comparison (`20°` and `22.36°`), `+4.00 D` 8-base control, residual `-1.339 D` cylinder after Martin compensation, paraxial Minkwitz construction and non-converged `4.30 D` grid-edge peak, unsourced remake ranking, commercial disclosures, and missing rebuild inputs. All v1.0.0 Lean files, study scripts, demo, receipts, and historical raster PNGs are preserved unchanged.
+- **v1.2.0 (2026-12-23):** Adds self-contained 3D thick-toric vector-Snell and independent Coddington verification (`sim/p05_harris_thick_audit.py`, `sim/test_p05_harris_thick_audit.py`, `evidence/harris_thick_audit.json`, and vector figure `paper/figures/fig3_harris_chief_ray.pdf`); proves equivalence of Harris's spherical tilt matrix to the scalar tilted thin-lens equations; replaces the sphere-only `-1.339 D` headline with full two-meridian Harris compensation across three chief-ray aims, four reference surfaces, barrel/tire toroids, and a matched base × thickness factorial; decomposes the `-0.333 D` discrepancy into angular approximation and finite lens form; adopts standard academic optics naming and adds primary-verified references (Keating 1993, 1995; Blendowske 2002; Harris 2002, 2006; Atchison 1992; Atchison & Cooke 2024a, 2024b; Alonso et al. 2019); moves Lean 4 / FormalGen technical details to Appendix A; fixes the stale docstring in `sim/p05_sandbox_worker.py` without modifying executable logic or historical receipts (`10.5281/zenodo.25565159`).
+- **v1.1.0 (2026-12-17):** Rule 18 manuscript and vector figure upgrade, bridge-scope and equal-tilt corrections (`10.5281/zenodo.25332627`).
 - **v1.0.0 (2026-12-09):** First public release (`10.5281/zenodo.25052804`).
 
 ## Notice
@@ -70,9 +64,9 @@ No copyrighted ANSI Z80.1-2020 tolerance tables are reproduced; all cutoffs are 
   year      = {2026},
   month     = dec,
   publisher = {Zenodo},
-  version   = {1.1.0},
-  doi       = {10.5281/zenodo.25332627},
-  url       = {https://doi.org/10.5281/zenodo.25332627}
+  version   = {1.2.0},
+  doi       = {10.5281/zenodo.25565159},
+  url       = {https://doi.org/10.5281/zenodo.25565159}
 }
 ```
 
@@ -80,5 +74,5 @@ No copyrighted ANSI Z80.1-2020 tolerance tables are reproduced; all cutoffs are 
 
 ## Commercial Lab QA Pack & Licensing Inquiries
 
-- **Optical Laboratory Remake QA Pack (Available for Evaluation):** Fixed-scope synthetic job-ticket validation corpus & expected mismatch outputs separating ordered Rx, compensated lensometer verification targets, and as-worn oblique power ($2,500 30-day evaluation credited toward $7,500/yr organization license; zero patient data uploads, zero custom integrations). Also integrated into the standalone commercial O.D. chairside reference suite ($36/year). See `LICENSE-COMMERCIAL.md`.
+- **Optical Laboratory Remake QA Pack (Available for Evaluation):** Fixed-scope synthetic job-ticket validation corpus & expected mismatch outputs separating ordered Rx, compensated lensometer verification targets, and as-worn oblique power (USD 2,500 30-day evaluation credited toward USD 7,500/yr organization license; zero patient data uploads, zero custom integrations). Also integrated into the standalone commercial O.D. chairside reference suite (USD 36/year). See `LICENSE-COMMERCIAL.md`.
 - **Inquiries:** `christopherhamiltonresearch@gmail.com`.
